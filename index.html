@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | هواشناسی مدرن</title>
+    <!-- فونت زیبای وزیر متن -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- کتابخانه آیکون‌های FontAwesome برای آیکون جستجو و تم -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <!-- بخش هدر شامل دکمه تغییر تم -->
+        <div class="app-header">
+            <h1 class="brand">Weatherly</h1>
+            <button id="themeToggle" class="theme-toggle-btn" aria-label="تغییر پوسته">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+
+        <!-- جعبه جستجو با دکمه آیکون‌دار -->
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="نام شهر را وارد کنید...">
+            <button id="searchBtn" aria-label="جستجو">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <!-- کارت نمایش آب و هوا -->
+        <div id="weatherCard" class="weather-card hide">
+            <h2 id="cityName">تهران</h2>
+            
+            <div class="weather-main">
+                <img id="weatherIcon" src="" alt="وضعیت آب و هوا">
+                <div id="temperature">28°C</div>
+                <div id="weatherDesc">صاف</div>
+            </div>
+
+            <!-- جزئیات اضافی با چیدمان گرید -->
+            <div class="details">
+                <div class="item">
+                    <span>رطوبت</span>
+                    <strong id="humidity">69%</strong>
+                </div>
+                <div class="item">
+                    <span>سرعت باد</span>
+                    <strong id="windSpeed">1.79 km/h</strong>
+                </div>
+                <div class="item">
+                    <span>فشار هوا</span>
+                    <strong id="pressure">1019 hPa</strong>
+                </div>
+            </div>
+
+            <!-- بخش پیش‌بینی ۵ روز آینده -->
+            <h3 class="forecast-title">پیش‌بینی ۵ روز آینده</h3>
+            <div class="forecast" id="forecastContainer">
+                <!-- این بخش توسط جاوااسکریپت پر می‌شود -->
+            </div>
+        </div>
+
+        <!-- پیام خطا -->
+        <div id="errorMessage" class="error-message hide">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="errorText">شهر مورد نظر پیدا نشد!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
